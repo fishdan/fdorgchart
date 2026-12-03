@@ -750,3 +750,9 @@
 - Speckit completion note:
 - `T0470` through `T0473` are complete
 - `T0480` through `T0482` are complete
+
+2026-12-03 Update – Machine check-in hook step:
+- Added a MACHINE CHECK-IN HOOK section to repo-local `start.ai`
+- Added `scripts/check-checkin-hook.sh` and `scripts/check-checkin-hook.ps1` (copied from fishdan-terraform main)
+- Spec: `specs/005-machine-checkin-hook/spec.md`
+

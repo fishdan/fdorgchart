@@ -41,3 +41,9 @@ build/
 node_modules/
 playwright-report/
 test-results/
+
+# Generated application artifacts and logs
+/MyOrgChart-*.jar
+/eb-logs.txt
+/eblogs.txt
+*.log

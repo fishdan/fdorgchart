@@ -239,6 +239,18 @@ For deployed environments:
 Build and run:
 
 ```bash
-./mvnw clean package
-java -jar MyOrgChart-0.0.1-SNAPSHOT.jar
+bash ./mvnw clean package
+java -jar target/MyOrgChart-0.0.1-SNAPSHOT.jar
 ```
+
+For Elastic Beanstalk, build the JAR with the Maven command above, then package
+it alongside the `Procfile` at the root of the deployment ZIP:
+
+```bash
+zip -j target/elastic-beanstalk.zip Procfile target/MyOrgChart-0.0.1-SNAPSHOT.jar
+```
+
+Upload `target/elastic-beanstalk.zip` as the application version. To deploy the
+ZIP through the EB CLI, set `deploy.artifact` to `target/elastic-beanstalk.zip`
+in your local `.elasticbeanstalk/config.yml` and use `eb deploy --staged`.
+See the [AWS EB CLI artifact instructions](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-configuration.html#eb-cli3-artifact).

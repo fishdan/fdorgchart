@@ -756,3 +756,8 @@
 - Added `scripts/check-checkin-hook.sh` and `scripts/check-checkin-hook.ps1` (copied from fishdan-terraform main)
 - Spec: `specs/005-machine-checkin-hook/spec.md`
 
+2026-12-28 Update – Spec 006 Repository Cleanup:
+- Created `feature/006-repository-cleanup` from `main` in a separate worktree. Reviewed the tracked tree and references in the Maven build, README, and Elastic Beanstalk `Procfile`.
+- Removed the generated application JAR and two Elastic Beanstalk log dumps, totaling 53,020,173 bytes. Added ignore rules for generated files and kept the executable JAR under Maven's `target/` directory.
+- Documented packaging the generated JAR and existing `Procfile` into an Elastic Beanstalk ZIP. This change preserves existing Git history.
+- Ran `bash ./mvnw -B clean package`. All 42 tests passed. Verified the ignore rules and ZIP contents, then started the app with the extracted `Procfile` command against a temporary MariaDB database. The homepage loaded successfully. No deployment was performed.
